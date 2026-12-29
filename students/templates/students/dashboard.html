@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<h2>Welcome, {{ profile.full_name }}</h2>
+<p>Email: {{ request.user.email }}</p>
+
+<hr>
+
+<h3>Your Profile Summary</h3>
+<ul>
+    <li>College: {{ profile.college_name }}</li>
+    <li>Course: {{ profile.course }}</li>
+    <li>Year: {{ profile.year_of_study }}</li>
+    <li>Income: {{ profile.annual_income }}</li>
+</ul>
+
+<a href="/profile/">Edit Profile</a>
+
+
+<hr>
+
+<h3>Available Scholarships</h3>
+
+{% for s in scholarships %}
+
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+
+        <h4>{{ s.title }}</h4>
+
+        <p>Provider: {{ s.provider }}</p>
+
+        <p>Amount: ₹{{ s.amount }}</p>
+
+        <p>Last Date: {{ s.deadline }}</p>
+
+        {% if s.id in applied_ids %}
+            <strong>✔ Applied</strong>
+        {% else %}
+            <a href="{% url 'apply' s.id %}">
+                <button>Apply</button>
+            </a>
+        {% endif %}
+
+    </div>
+
+{% empty %}
+
+    <p>No scholarships available.</p>
+
+{% endfor %}
+
+<br>
+<a href="/logout/">Logout</a>
+
+</body>
+</html>
